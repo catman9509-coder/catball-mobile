@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmfai8kypctlr"]
+
+[ext_resource type="Script" uid="uid://l4k66elqp1hb" path="res://rigid_body_2d.gd" id="1_hmp3o"]
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="2_dwnne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3yhcs"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2n6f"]
+size = Vector2(132, 134)
+
+[node name="building_item_brick" type="RigidBody2D"]
+mass = 0.001
+gravity_scale = 0.158
+linear_velocity = Vector2(20, 20)
+script = ExtResource("1_hmp3o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_dwnne")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_3yhcs")
+
+[node name="detection_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area"]
+scale = Vector2(1.3599999, 1.36)
+shape = SubResource("RectangleShape2D_u2n6f")
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]

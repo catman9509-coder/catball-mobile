@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://dh1mqy26hc3pm"]
+
+[ext_resource type="FontFile" uid="uid://cn3ujka52tdmm" path="res://brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://dhlhoky4p02kh" path="res://ui.gd" id="1_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="3_27fn8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6e0p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_27fn8"]
+
+[node name="ui" type="CanvasLayer"]
+script = ExtResource("1_m6e0p")
+
+[node name="Label" type="Label" parent="."]
+offset_top = 1.0
+offset_right = 100.0
+offset_bottom = 24.0
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_fyqef")
+text = "score: "
+
+[node name="menu_button" type="Button" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_top = 6.0
+offset_right = -9.0
+offset_bottom = 88.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+
+[node name="jump_button" type="TouchScreenButton" parent="."]
+position = Vector2(935, 358)
+texture_normal = ExtResource("3_27fn8")
+shape = SubResource("RectangleShape2D_m6e0p")
+action = "jump"
+
+[node name="leap_button" type="TouchScreenButton" parent="."]
+position = Vector2(935, 500)
+texture_normal = ExtResource("3_27fn8")
+shape = SubResource("RectangleShape2D_27fn8")
+action = "leap"
+
+[node name="currency" type="Label" parent="."]
+offset_left = 4.00003
+offset_top = 37.0
+offset_right = 106.0
+offset_bottom = 60.0
+scale = Vector2(1.26602, 1.9894)
+theme_override_fonts/font = ExtResource("1_fyqef")
+text = "money: "
+
+[connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]

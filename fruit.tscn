@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bvaywkkxi22kh"]
+
+[ext_resource type="Texture2D" uid="uid://b1pmguidmcol6" path="res://brackeys_platformer_assets/sprites/fruit.png" id="1_dajs1"]
+[ext_resource type="Script" uid="uid://dpou5f768p0p5" path="res://fruit.gd" id="1_t45jj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t45jj"]
+size = Vector2(95.75, 60)
+
+[node name="fruit" type="RigidBody2D"]
+position = Vector2(-9, 205)
+collision_layer = 4
+collision_mask = 5
+mass = 1000.0
+gravity_scale = 5.0
+script = ExtResource("1_t45jj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(52.5, -51.5)
+scale = Vector2(9.75, 7.4375)
+texture = ExtResource("1_dajs1")
+hframes = 5
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(67.125, -29)
+shape = SubResource("RectangleShape2D_t45jj")
+
+[node name="life_span" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="life_span" to="." method="_on_life_span_timeout"]

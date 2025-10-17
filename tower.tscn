@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://l8atoltl0g4i"]
+
+[ext_resource type="PackedScene" uid="uid://cmfai8kypctlr" path="res://building_item_brick.tscn" id="1_k1sas"]
+
+[node name="tower" type="Node2D"]
+
+[node name="building_item_brick" parent="." instance=ExtResource("1_k1sas")]
+position = Vector2(367, 194)
+
+[node name="building_item_brick4" parent="." instance=ExtResource("1_k1sas")]
+position = Vector2(362, 461)
+
+[node name="building_item_brick5" parent="." instance=ExtResource("1_k1sas")]
+position = Vector2(504, 465)
+
+[node name="building_item_brick6" parent="." instance=ExtResource("1_k1sas")]
+position = Vector2(441, 65)
+
+[node name="building_item_brick2" parent="." instance=ExtResource("1_k1sas")]
+position = Vector2(439, 330)
+
+[node name="building_item_brick3" parent="." instance=ExtResource("1_k1sas")]
+position = Vector2(511, 197)

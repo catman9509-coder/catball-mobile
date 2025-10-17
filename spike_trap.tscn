@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://ypwocc7kcnka"]
+
+[ext_resource type="Script" uid="uid://34o54eq02y1n" path="res://spike_trap.gd" id="1_3tqga"]
+[ext_resource type="Texture2D" uid="uid://b1pmguidmcol6" path="res://brackeys_platformer_assets/sprites/fruit.png" id="1_fkc1t"]
+[ext_resource type="Texture2D" uid="uid://q7je6bggnkxv" path="res://brackeys_platformer_assets/sprites/platforms.png" id="2_3tqga"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghw56"]
+atlas = ExtResource("1_fkc1t")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uvuo"]
+atlas = ExtResource("2_3tqga")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6uqbn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghw56")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uvuo")
+}],
+"loop": true,
+"name": &"static",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_peke1"]
+size = Vector2(45, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3tqga"]
+size = Vector2(15.2889, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70ean"]
+size = Vector2(43, 24)
+
+[node name="spike_trap" type="StaticBody2D"]
+script = ExtResource("1_3tqga")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(14.5, 0.500001)
+scale = Vector2(2.8125, 1.3125)
+sprite_frames = SubResource("SpriteFrames_6uqbn")
+animation = &"static"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(14.5, -4)
+shape = SubResource("RectangleShape2D_peke1")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="detection_area" type="Area2D" parent="."]
+position = Vector2(14.5, 0.500001)
+scale = Vector2(2.8125, 1.3125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area"]
+position = Vector2(-4.76837e-07, -9)
+shape = SubResource("RectangleShape2D_3tqga")
+
+[node name="duration_timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="attack_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack_area"]
+position = Vector2(14.5, -16)
+shape = SubResource("RectangleShape2D_70ean")
+disabled = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="timeout" from="duration_timer" to="." method="_on_duration_timer_timeout"]
+[connection signal="body_entered" from="attack_area" to="." method="_on_attack_area_body_entered"]

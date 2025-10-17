@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbfki0cvtiqe3"]
+
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://b58fie0d4qv0g" path="res://bullet.gd" id="1_v8qja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(116.739, 173.619)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7oki"]
+size = Vector2(12, 10)
+
+[node name="bullet" type="RigidBody2D"]
+collision_layer = 3
+collision_mask = 3
+mass = 0.001
+gravity_scale = 0.0
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.0986408, 0.081545)
+texture = ExtResource("1_v7oki")
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(0.0986408, 0.081545)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.359205, -7.30942e-07)
+scale = Vector2(1.04825, 0.706327)
+shape = SubResource("RectangleShape2D_v8qja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_v7oki")
+
+[node name="life_time" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="life_time" to="." method="_on_life_time_timeout"]

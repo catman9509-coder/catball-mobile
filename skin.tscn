@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsqpvxqq5kqb7"]
+
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="1_slxxm"]
+[ext_resource type="Script" uid="uid://b738ye6ju3lge" path="res://skin.gd" id="2_0vn8v"]
+
+[node name="skin" type="TextureRect"]
+offset_left = -1.0
+offset_right = 127.0
+offset_bottom = 128.0
+scale = Vector2(1.43095, 1.39201)
+texture = ExtResource("1_slxxm")
+stretch_mode = 2
+script = ExtResource("2_0vn8v")
+
+[node name="equip_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 15.3744
+offset_top = 93.3903
+offset_right = 67.3744
+offset_bottom = 124.39
+scale = Vector2(1.84873, 0.940012)
+text = "equip"
+
+[node name="image" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 12.5791
+offset_top = 13.6493
+offset_right = 52.5791
+offset_bottom = 53.6493
+scale = Vector2(0.781573, 0.568968)
+texture = ExtResource("1_slxxm")
+
+[connection signal="pressed" from="equip_button" to="." method="_on_equip_button_pressed"]

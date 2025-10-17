@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c5g1smmllis2d"]
+
+[node name="skin_row" type="HBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0

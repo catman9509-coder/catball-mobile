@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://bw2bp8n36xa2"]
+
+[ext_resource type="Script" uid="uid://buu4dcgh3q585" path="res://node_a_2d.gd" id="1_m7fdk"]
+[ext_resource type="PackedScene" uid="uid://bvaywkkxi22kh" path="res://fruit.tscn" id="1_oohec"]
+[ext_resource type="Texture2D" uid="uid://o0yucn5bb226" path="res://brackeys_platformer_assets/sprites/coin.png" id="2_8ftnm"]
+
+[node name="tower" type="Node2D"]
+script = ExtResource("1_m7fdk")
+
+[node name="fruit" parent="." instance=ExtResource("1_oohec")]
+position = Vector2(73, 53)
+
+[node name="fruit2" parent="." instance=ExtResource("1_oohec")]
+position = Vector2(79, -17)
+
+[node name="fruit3" parent="." instance=ExtResource("1_oohec")]
+position = Vector2(180, 59)
+
+[node name="fruit4" parent="." instance=ExtResource("1_oohec")]
+position = Vector2(181, -13)
+
+[node name="fruit5" parent="." instance=ExtResource("1_oohec")]
+position = Vector2(135, -83)
+
+[node name="fruit6" parent="." instance=ExtResource("1_oohec")]
+position = Vector2(134, -160)
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["obses"]]
+position = Vector2(194.5, -98)
+scale = Vector2(102.5, 19.75)
+texture = ExtResource("2_8ftnm")
+hframes = 67
+
+[node name="life_span" type="Timer" parent="."]
+wait_time = 10.0
+
+[connection signal="timeout" from="life_span" to="." method="_on_life_span_timeout"]

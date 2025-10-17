@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://dqloq6j8361t1"]
+
+[ext_resource type="Script" uid="uid://oi2xkwqbpju1" path="res://bomb.gd" id="1_4fn8o"]
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="1_573fp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fn8o"]
+atlas = ExtResource("1_573fp")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_573fp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fn8o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4fn8o"]
+radius = 41.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nfxiy"]
+size = Vector2(67.3291, 60.4255)
+
+[node name="bomb" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 3
+mass = 0.5
+gravity_scale = 0.1
+script = ExtResource("1_4fn8o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -1)
+scale = Vector2(2.07797, 2.39309)
+sprite_frames = SubResource("SpriteFrames_573fp")
+
+[node name="detection_area" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area"]
+scale = Vector2(0.987608, 0.995612)
+shape = SubResource("CircleShape2D_4fn8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 10.5)
+scale = Vector2(0.98026, 0.910212)
+shape = SubResource("RectangleShape2D_nfxiy")
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]

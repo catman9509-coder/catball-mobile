@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3 uid="uid://3r5yfvkivfva"]
+
+[ext_resource type="Script" uid="uid://dk2trs6nn08xd" path="res://shop.gd" id="1_fgaav"]
+[ext_resource type="Script" uid="uid://bbd7xvb4dxnj6" path="res://skins.gd" id="2_fgaav"]
+[ext_resource type="Texture2D" uid="uid://b1pmguidmcol6" path="res://brackeys_platformer_assets/sprites/fruit.png" id="3_6lah5"]
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="4_gmb2m"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_fgaav")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1147.0
+offset_bottom = 639.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 51.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 50
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/MarginContainer"]
+clip_contents = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+follow_focus = true
+draw_focus_border = true
+vertical_scroll_mode = 0
+
+[node name="skins" type="HBoxContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+script = ExtResource("2_fgaav")
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+follow_focus = true
+draw_focus_border = true
+vertical_scroll_mode = 0
+
+[node name="upgrades" type="HBoxContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/ScrollContainer2"]
+layout_mode = 2
+
+[node name="ScrollContainer3" type="ScrollContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="deals" type="HBoxContainer" parent="Control/MarginContainer/ScrollContainer/MarginContainer/VBoxContainer/ScrollContainer3"]
+layout_mode = 2
+
+[node name="back_button" type="TextureButton" parent="."]
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 78.0
+offset_bottom = 69.0
+scale = Vector2(0.852459, 0.480099)
+texture_normal = ExtResource("3_6lah5")
+
+[node name="current_balance" type="TextureRect" parent="."]
+offset_left = 985.0
+offset_top = 8.0
+offset_right = 1113.0
+offset_bottom = 136.0
+scale = Vector2(1.07644, 0.358418)
+texture = ExtResource("4_gmb2m")
+
+[node name="Label" type="Label" parent="current_balance"]
+layout_mode = 0
+offset_left = 10.2188
+offset_right = 110.219
+offset_bottom = 39.0
+scale = Vector2(0.629701, 2.90422)
+theme_override_font_sizes/font_size = 26
+text = "money: "
+
+[connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]

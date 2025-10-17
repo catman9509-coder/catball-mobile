@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://ch3u3h550wbie"]
+
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="1_a85iw"]
+[ext_resource type="Script" uid="uid://uigbbvoe4bye" path="res://projectile.gd" id="1_qxf0c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a85iw"]
+atlas = ExtResource("1_a85iw")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qxf0c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a85iw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgwo2"]
+size = Vector2(34, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxmqc"]
+size = Vector2(24.3414, 21.666)
+
+[node name="projectile" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_qxf0c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(14, -11)
+sprite_frames = SubResource("SpriteFrames_qxf0c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(14, -10)
+shape = SubResource("RectangleShape2D_dgwo2")
+disabled = true
+
+[node name="detection_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area"]
+position = Vector2(14, -10)
+scale = Vector2(1.47896, 1.47697)
+shape = SubResource("RectangleShape2D_sxmqc")
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]

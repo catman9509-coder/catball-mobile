@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://d23bfqctpr8kk"]
+
+[ext_resource type="Texture2D" uid="uid://cndj34nm8qlq8" path="res://icon.svg" id="1_wxfep"]
+[ext_resource type="FontFile" uid="uid://cn3ujka52tdmm" path="res://brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="2_d8bsp"]
+[ext_resource type="Script" uid="uid://cpb6mxtksbn0c" path="res://shop_item.gd" id="2_v846v"]
+
+[node name="shop_item" type="TextureRect"]
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(3.71813, 3.29886)
+texture = ExtResource("1_wxfep")
+script = ExtResource("2_v846v")
+
+[node name="name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 17.2034
+offset_top = 103.663
+offset_right = 151.204
+offset_bottom = 122.663
+scale = Vector2(0.707828, 1.23914)
+theme_override_fonts/font = ExtResource("2_d8bsp")
+theme_override_font_sizes/font_size = 0
+text = "item name"
+
+[node name="image" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0565
+offset_top = 14.8091
+offset_right = 272.057
+offset_bottom = 270.809
+scale = Vector2(0.35296, 0.309634)
+
+[node name="price" type="Button" parent="."]
+layout_mode = 0
+offset_left = 9.68229
+offset_top = 7.57838
+offset_right = 49.6823
+offset_bottom = 38.5784
+text = "0"
+
+[node name="Label" type="Label" parent="price"]
+layout_mode = 0
+offset_left = 2.95848
+offset_top = 1.51567
+offset_right = 42.9585
+offset_bottom = 24.5157
+text = "$"
+
+[connection signal="pressed" from="price" to="." method="_on_price_pressed"]

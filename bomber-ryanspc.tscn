@@ -1,0 +1,96 @@
+[gd_scene load_steps=9 format=3 uid="uid://jdymbgw33xtd"]
+
+[ext_resource type="Script" uid="uid://bkcthpn0fjj0w" path="res://bomber.gd" id="1_al2qj"]
+[ext_resource type="Texture2D" uid="uid://dmwox45dmtrdb" path="res://brackeys_platformer_assets/sprites/world_tileset.png" id="1_hl0nu"]
+[ext_resource type="Texture2D" uid="uid://o0yucn5bb226" path="res://brackeys_platformer_assets/sprites/coin.png" id="3_ypy8i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypy8i"]
+size = Vector2(27.1916, 24.9019)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al2qj"]
+size = Vector2(60, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypy8i"]
+atlas = ExtResource("1_hl0nu")
+region = Rect2(125, 75, 25, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h6ulj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypy8i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6ulj"]
+size = Vector2(68, 1)
+
+[node name="bomber" type="CharacterBody2D"]
+position = Vector2(514, 634)
+script = ExtResource("1_al2qj")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(21, -18)
+scale = Vector2(2.464, 2.21448)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.202911, -1.09619)
+shape = SubResource("RectangleShape2D_ypy8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = -1
+position = Vector2(20, -17.5)
+shape = SubResource("RectangleShape2D_al2qj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(21, -18)
+scale = Vector2(2.464, 2.21448)
+sprite_frames = SubResource("SpriteFrames_h6ulj")
+
+[node name="movement_starter_timer" type="Timer" parent="."]
+
+[node name="movement_timer" type="Timer" parent="."]
+
+[node name="detection_area" type="Area2D" parent="."]
+position = Vector2(16, -14)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="detection_area"]
+position = Vector2(-2, -26)
+scale = Vector2(1.4375, 2.07715)
+polygon = PackedVector2Array(-146, 20, 174, 20, 214, 20, 174, -44, 93.2174, -58.2529, -82.7826, -59.2158, -146, -44, -186, 20)
+
+[node name="bomb_holding_point" type="Marker2D" parent="."]
+position = Vector2(18, -116)
+
+[node name="bomb_spawn_timer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="throw_time" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="reload_timer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["obses"]]
+position = Vector2(20, -17)
+scale = Vector2(30.1985, 3.34152)
+texture = ExtResource("3_ypy8i")
+hframes = 67
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(21, -52)
+shape = SubResource("RectangleShape2D_h6ulj")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="movement_starter_timer" to="." method="_on_movement_starter_timer_timeout"]
+[connection signal="timeout" from="movement_timer" to="." method="_on_movement_timer_timeout"]
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="timeout" from="bomb_spawn_timer" to="." method="_on_bomb_spawn_timer_timeout"]
+[connection signal="timeout" from="throw_time" to="." method="_on_throw_time_timeout"]
+[connection signal="timeout" from="reload_timer" to="." method="_on_reload_timer_timeout"]

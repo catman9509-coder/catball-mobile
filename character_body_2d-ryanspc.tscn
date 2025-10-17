@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://cnstsfrllc3if"]
+
+[ext_resource type="Script" uid="uid://7uoif8tcam1s" path="res://character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://m1q2iwgna3xn" path="res://brackeys_platformer_assets/sprites/knight.png" id="2_ghijl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dd465"]
+size = Vector2(1069.16, 137.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44cfe"]
+size = Vector2(129, 0.0625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghijl"]
+size = Vector2(151, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
+size = Vector2(150, 1)
+
+[node name="enemy_1" type="CharacterBody2D"]
+script = ExtResource("1_ij6vw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(156.5, -138.5)
+scale = Vector2(10.7813, 8.69444)
+texture = ExtResource("2_ghijl")
+hframes = 8
+vframes = 7
+
+[node name="detection_area_left" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area_left"]
+position = Vector2(-439.844, -124)
+shape = SubResource("RectangleShape2D_dd465")
+
+[node name="detection_area_right" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area_right"]
+position = Vector2(754.422, -124)
+shape = SubResource("RectangleShape2D_dd465")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(156, -54.0313)
+shape = SubResource("RectangleShape2D_44cfe")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(157.5, -124)
+shape = SubResource("RectangleShape2D_ghijl")
+
+[node name="push_time" type="Timer" parent="."]
+
+[node name="push_cooldown" type="Timer" parent="."]
+
+[node name="weak_spot" type="Area2D" parent="."]
+position = Vector2(156, -194)
+rotation = -3.14159
+
+[node name="weak_spot" type="CollisionShape2D" parent="weak_spot"]
+position = Vector2(1.52588e-05, 6)
+scale = Vector2(1, 16.8)
+shape = SubResource("RectangleShape2D_ij6vw")
+
+[connection signal="body_entered" from="detection_area_left" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="detection_area_right" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="detection_area_right" to="." method="_on_detection_area_right_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="push_time" to="." method="_on_push_time_timeout"]
+[connection signal="timeout" from="push_cooldown" to="." method="_on_push_cooldown_timeout"]
+[connection signal="body_entered" from="weak_spot" to="." method="_on_weak_spot_body_entered"]

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://b356bcfe811wf"]
+
+[ext_resource type="PackedScene" uid="uid://jdymbgw33xtd" path="res://bomber.tscn" id="1_3hccg"]
+[ext_resource type="PackedScene" uid="uid://bglvx6n5kqdu3" path="res://player.tscn" id="2_pffsv"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_estsg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hccg"]
+size = Vector2(14, 199)
+
+[node name="node testing scene" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(164, 185)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(444, 348)
+shape = SubResource("WorldBoundaryShape2D_estsg")
+
+[node name="bomber" parent="." instance=ExtResource("1_3hccg")]
+position = Vector2(580, 353)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(301, 413)
+shape = SubResource("RectangleShape2D_3hccg")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(567, 276)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(654, 161)
+shape = SubResource("RectangleShape2D_3hccg")
+
+[node name="player" parent="." instance=ExtResource("2_pffsv")]
+position = Vector2(809, -14)
+scale = Vector2(0.33913, 0.444162)
